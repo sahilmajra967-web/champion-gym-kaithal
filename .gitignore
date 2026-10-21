@@ -1,0 +1,8 @@
+# Old exports / archives (not part of the live site)
+public/
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+*.log
+node_modules/
