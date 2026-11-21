@@ -1105,6 +1105,8 @@ iframe { border: 0; }
 .float-btn.call:hover { background: #333; }
 .float-btn.whatsapp { background: #1faa53; }
 .float-btn.whatsapp:hover { background: #178a43; }
+.float-btn.facebook { background: #1877f2; box-shadow: 0 4px 12px rgba(24,119,242,0.4); }
+.float-btn.facebook:hover { background: #1569c7; }
 .float-btn.instagram { background: linear-gradient(135deg, #f09433 0%, #e1306c 30%, #833ab4 70%); }
 .float-btn.instagram:hover { opacity: 0.95; }
 @media (max-width: 640px) {
