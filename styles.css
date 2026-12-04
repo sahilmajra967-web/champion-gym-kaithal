@@ -381,11 +381,15 @@ iframe { border: 0; }
 
 .about-content p { margin-bottom: 16px; }
 
-.about-features {
+.about-stats {
     display: grid;
-    gap: 12px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
     margin: 26px 0 32px;
 }
+.stat { text-align: center; }
+.stat-num { display: block; font-family: var(--font-display); font-size: 2rem; color: var(--red); font-weight: 700; }
+.stat-label { font-size: 0.85rem; color: var(--gray-3); text-transform: uppercase; letter-spacing: 1px; }
 
 .about-features li {
     display: flex;
@@ -1159,4 +1163,207 @@ iframe { border: 0; }
 @media (max-width: 640px) {
     .chat-widget { width: calc(100vw - 32px); right: 16px; bottom: 100px; }
     .btn-call { display: none; }
+}
+
+/* ---------- Membership Signup ---------- */
+.signup-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 44px;
+    align-items: start;
+}
+
+.signup-form-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.signup-form { display: grid; gap: 18px; align-content: start; }
+
+.form-group { display: grid; gap: 7px; }
+
+.form-group label {
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-2);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 16px;
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    color: var(--white);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-group input::placeholder { color: var(--gray-3); }
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.2);
+}
+
+.form-group select { appearance: none; cursor: pointer; }
+
+.plan-amount {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-head);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-top: 4px;
+}
+
+.plan-amount-value { color: var(--red); }
+
+.signup-info h3 {
+    font-family: var(--font-head);
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.signup-benefits {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.signup-benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--gray-1);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.signup-benefits svg { color: var(--red); flex-shrink: 0; margin-top: 2px; }
+
+.signup-note {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.signup-note p { color: var(--gray-2); font-size: 0.9rem; margin-bottom: 6px; }
+
+.signup-note a { color: var(--red); font-weight: 600; transition: color 0.25s ease; }
+.signup-note a:hover { color: var(--white); }
+
+/* ---------- Payment Modal ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal[hidden] { display: none; }
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 6, 0.85);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 10;
+    background: var(--black-2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 32px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    font-size: 1.75rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.modal-close:hover { background: var(--red); color: var(--white); }
+
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(61, 220, 132, 0.15);
+    color: #3ddc84;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 30px rgba(61, 220, 132, 0.25);
+}
+
+.modal-body h3 {
+    font-family: var(--font-head);
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.modal-body p { color: var(--gray-2); font-size: 1rem; line-height: 1.6; margin-bottom: 26px; }
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-actions .btn-block { width: 100%; }
+
+/* Signup responsive */
+@media (max-width: 1024px) {
+    .signup-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+@media (max-width: 560px) {
+    .modal-content { padding: 32px 24px; }
+    .signup-form-wrap { padding: 0; }
 }

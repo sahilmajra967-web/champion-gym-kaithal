@@ -217,4 +217,168 @@
     /* ---------- Footer year ---------- */
     var yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    /* ---------- Membership signup + Razorpay ---------- */
+    var RAZORPAY_KEY = 'rzp_test_1234567890'; // Replace with your live Razorpay key in production
+    var signupForm = document.getElementById('signupForm');
+    var signupPlan = document.getElementById('signupPlan');
+    var signupAmountLabel = document.getElementById('signupPlanAmount');
+    var signupAmountValue = document.getElementById('signupPlanAmountValue');
+    var signupPayBtn = document.getElementById('signupPayBtn');
+    var signupNote = document.getElementById('signupNote');
+    var paymentModal = document.getElementById('paymentModal');
+    var modalBackdrop = document.getElementById('modalBackdrop');
+    var modalClose = document.getElementById('modalClose');
+    var modalDoneBtn = document.getElementById('modalDoneBtn');
+    var modalIcon = document.getElementById('modalIcon');
+    var modalTitle = document.getElementById('modalTitle');
+    var modalMessage = document.getElementById('modalMessage');
+
+    function setSignupNote(msg, type) {
+        if (!signupNote) return;
+        signupNote.textContent = msg;
+        signupNote.className = 'form-note' + (type ? ' ' + type : '');
+    }
+
+    function updateSignupAmount() {
+        if (!signupPlan || !signupAmountValue || !signupAmountLabel) return;
+        var selected = signupPlan.options[signupPlan.selectedIndex];
+        var amount = selected.getAttribute('data-amount');
+        if (amount) {
+            var rupees = (parseInt(amount, 10) / 100).toLocaleString('en-IN');
+            signupAmountValue.textContent = '₹' + rupees;
+            signupAmountLabel.style.display = 'inline-block';
+            signupAmountLabel.style.marginRight = '8px';
+            signupAmountLabel.style.fontWeight = '600';
+        } else {
+            signupAmountLabel.style.display = 'none';
+        }
+    }
+
+    if (signupPlan) {
+        signupPlan.addEventListener('change', updateSignupAmount);
+        updateSignupAmount();
+    }
+
+    function openModal() {
+        if (!paymentModal || !modalBackdrop) return;
+        paymentModal.hidden = false;
+        modalBackdrop.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        if (!paymentModal || !modalBackdrop) return;
+        paymentModal.hidden = true;
+        modalBackdrop.hidden = true;
+        document.body.style.overflow = '';
+    }
+
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+
+    if (signupForm) {
+        signupForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var name = (signupForm.name.value || '').trim();
+            var phone = (signupForm.phone.value || '').trim();
+            var email = (signupForm.email.value || '').trim();
+            var plan = signupPlan.value;
+
+            if (name.length < 2) {
+                setSignupNote('Please enter your name.', 'error');
+                signupForm.name.focus();
+                return;
+            }
+            if (!/^[6-9]\d{9}$/.test(phone)) {
+                setSignupNote('Please enter a valid 10-digit mobile number.', 'error');
+                signupForm.phone.focus();
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setSignupNote('Please enter a valid email address.', 'error');
+                signupForm.email.focus();
+                return;
+            }
+            if (!plan) {
+                setSignupNote('Please select a membership plan.', 'error');
+                signupForm.plan.focus();
+                return;
+            }
+
+            var selected = signupPlan.options[signupPlan.selectedIndex];
+            var amount = parseInt(selected.getAttribute('data-amount'), 10);
+            var planName = selected.textContent.split('—')[0].trim();
+
+            setSignupNote('Opening payment gateway…', 'success');
+            signupPayBtn.disabled = true;
+            signupPayBtn.textContent = 'Opening Razorpay…';
+
+            var options = {
+                key: RAZORPAY_KEY,
+                amount: amount,
+                currency: 'INR',
+                name: 'Champion Gym, Kaithal',
+                description: 'Membership Signup — ' + planName,
+                image: 'images/gym-1.jpg',
+                order_id: null,
+                handler: function (response) {
+                    signupPayBtn.disabled = false;
+                    signupPayBtn.textContent = 'Pay & Join Now';
+                    setSignupNote('Payment verified. Redirecting…', 'success');
+                    modalIcon.textContent = '&#10003;';
+                    modalIcon.style.color = '#3ddc84';
+                    modalTitle.textContent = 'Payment Successful!';
+                    modalMessage.textContent = 'Thank you, ' + name + '! Your ' + planName + ' membership is now active. Visit Champion Gym to start training.';
+                    openModal();
+                },
+                prefill: {
+                    name: name,
+                    contact: phone,
+                    email: email
+                },
+                theme: {
+                    color: '#e10600'
+                },
+                modal: {
+                    ondismiss: function () {
+                        signupPayBtn.disabled = false;
+                        signupPayBtn.textContent = 'Pay & Join Now';
+                        setSignupNote('Payment cancelled. You can try again.', 'error');
+                    }
+                }
+            };
+
+            var rzp = new Razorpay(options);
+            rzp.open();
+        });
+    }
+    /* ---------- Stat counters ---------- */
+    var statEls = document.querySelectorAll('.stat-num[data-target]');
+    if (statEls.length && 'IntersectionObserver' in window) {
+        var counted = false;
+        var counterObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting || counted) return;
+                counted = true;
+                statEls.forEach(function (el) {
+                    var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+                    var duration = 1500;
+                    var start = performance.now();
+                    function tick(now) {
+                        var progress = Math.min((now - start) / duration, 1);
+                        el.textContent = Math.floor(progress * target);
+                        if (progress < 1) requestAnimationFrame(tick);
+                        else el.textContent = target;
+                    }
+                    requestAnimationFrame(tick);
+                });
+            });
+        }, { threshold: 0.4 });
+        counterObs.observe(statEls[0].closest('.about-stats') || statEls[0]);
+    } else {
+        statEls.forEach(function (el) { el.textContent = el.getAttribute('data-target'); });
+    }
 })();

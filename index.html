@@ -146,6 +146,12 @@
                                 Personal training &amp; guided workouts
                             </li>
                         </ul>
+                        <div class="about-stats">
+                            <div class="stat"><span class="stat-num" data-target="500">0</span><span class="stat-label">Members</span></div>
+                            <div class="stat"><span class="stat-num" data-target="12">0</span><span class="stat-label">Trainers</span></div>
+                            <div class="stat"><span class="stat-num" data-target="8">0</span><span class="stat-label">Years</span></div>
+                            <div class="stat"><span class="stat-num" data-target="60">0</span><span class="stat-label">Equipment</span></div>
+                        </div>
                         <a href="#join" class="btn btn-primary">Start Your Journey</a>
                     </div>
 
@@ -364,6 +370,82 @@
             </div>
         </section>
 
+        <!-- ============ MEMBERSHIP SIGNUP ============ -->
+        <section id="signup" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="kicker">Join Today</p>
+                    <h2 class="section-title">Membership Signup</h2>
+                    <p class="section-sub">Select your plan, pay securely online, and start training.</p>
+                </div>
+
+                <div class="signup-grid">
+                    <div class="signup-form-wrap reveal">
+                        <form class="signup-form" id="signupForm" novalidate>
+                            <div class="form-group">
+                                <label for="signupName">Full Name</label>
+                                <input type="text" id="signupName" name="name" placeholder="Enter your full name" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupPhone">Phone Number</label>
+                                <input type="tel" id="signupPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" maxlength="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupEmail">Email Address</label>
+                                <input type="email" id="signupEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupPlan">Select Plan</label>
+                                <select id="signupPlan" name="plan" required>
+                                    <option value="" disabled selected>Choose your membership plan</option>
+                                    <option value="monthly" data-amount="99900">Monthly Membership — ₹999</option>
+                                    <option value="quarterly" data-amount="279900">3-Month Membership — ₹2,799</option>
+                                    <option value="yearly" data-amount="1499900">Yearly Membership — ₹14,999</option>
+                                </select>
+                            </div>
+                            <div class="form-group plan-amount" id="signupPlanAmount">
+                                <span class="plan-amount-label">Amount:</span>
+                                <span class="plan-amount-value" id="signupPlanAmountValue">₹999</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block btn-lg" id="signupPayBtn">Pay &amp; Join Now</button>
+                            <p class="form-note" id="signupNote" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                    <div class="signup-info reveal">
+                        <h3>Why join Champion Gym?</h3>
+                        <ul class="signup-benefits">
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Modern weight &amp; cardio equipment</li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Certified personal trainers</li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Open Mon–Sat, 5 AM–10 PM</li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Beginner-friendly guidance</li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Secure online payment via Razorpay</li>
+                        </ul>
+                        <div class="signup-note">
+                            <p><strong>Need help?</strong> Call or WhatsApp us at <a href="tel:+919729308205">097293 08205</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment success modal -->
+        <div class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-label="Payment status" hidden>
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+                <div class="modal-body">
+                    <div class="modal-icon" id="modalIcon">&#10003;</div>
+                    <h3 id="modalTitle">Payment Successful!</h3>
+                    <p id="modalMessage">Your membership is now active. Visit us at Champion Gym to start training.</p>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary btn-block" id="modalDoneBtn">Done</button>
+                        <a href="https://wa.me/919729308205?text=Hi%20Champion%20Gym%2C%20I%20just%20signed%20up%20for%20a%20membership.%20Please%20confirm%20my%20activation." class="btn btn-whatsapp btn-block" target="_blank" rel="noopener">Message on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- ============ GALLERY ============ -->
         <section id="gallery" class="section">
             <div class="container">
@@ -537,6 +619,7 @@
         <button class="lightbox-next" id="lightboxNext" aria-label="Next image">&#10095;</button>
     </div>
 
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
